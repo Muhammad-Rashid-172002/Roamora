@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "897684947362",
+    "project_id": "roamora-5317b",
+    "storage_bucket": "roamora-5317b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:897684947362:android:5a794de42f5162b5ddf2fb",
+        "android_client_info": {
+          "package_name": "com.example.roamora"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASLkKI75QcNXtqOFKje98nOChV8GgBgzY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
