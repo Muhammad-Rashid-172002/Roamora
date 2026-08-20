@@ -16,8 +16,8 @@ class AuthGateway extends StatelessWidget {
     super.key,
     AuthService? authService,
     FirebaseFirestore? firestore,
-  })  : _authService = authService ?? AuthService(),
-        _firestore = firestore ?? FirebaseFirestore.instance;
+  }) : _authService = authService ?? AuthService(),
+       _firestore = firestore ?? FirebaseFirestore.instance;
 
   final AuthService _authService;
   final FirebaseFirestore _firestore;
@@ -77,16 +77,9 @@ class AuthGateway extends StatelessWidget {
                 verificationStatus == 'rejected' ||
                 !onboardingCompleted) {
               return VerificationPendingScreen(
-                // AuthGateway itself listens to users/{uid}. When the admin
-                // approves the account, this widget is automatically replaced
-                // by the correct Traveler or Local main navigation.
-                onTravelerApproved: () {},
-                onLocalApproved: () {},
                 onRejected: () {
                   Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => _userOnboarding(context),
-                    ),
+                    MaterialPageRoute(builder: (_) => _userOnboarding(context)),
                   );
                 },
               );
@@ -136,10 +129,7 @@ class _GatewayLoadingScreen extends StatelessWidget {
 }
 
 class _GatewayErrorScreen extends StatelessWidget {
-  const _GatewayErrorScreen({
-    required this.message,
-    this.onRetry,
-  });
+  const _GatewayErrorScreen({required this.message, this.onRetry});
 
   final String message;
   final VoidCallback? onRetry;

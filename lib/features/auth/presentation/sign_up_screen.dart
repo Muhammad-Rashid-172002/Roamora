@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:roamora/features/user_onboarding/presentation/user_onboarding_screen.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../data/auth_service.dart';
@@ -35,7 +34,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   Future<void> _createAccount() async {
     if (_loading) return;
-    if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
 
     if (!_acceptTerms) {
       showAuthMessage(
@@ -47,6 +49,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     }
 
     FocusScope.of(context).unfocus();
+
     setState(() => _loading = true);
 
     try {
@@ -58,31 +61,26 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
       if (!mounted) return;
 
-     showAuthMessage(context, 'Account created successfully.');
+      showAuthMessage(context, 'Account created successfully.');
 
-Navigator.of(context).pushAndRemoveUntil(
-  MaterialPageRoute(
-    builder: (_) => AuthGateway(
-      authenticatedBuilder: (_) => UserOnboardingScreen(
-        onTravelerApproved: () {},
-        onLocalApproved: () {},
-      ),
-    ),
-  ),
-  (route) => false,
-);
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => AuthGateway()),
+        (route) => false,
+      );
     } on FirebaseAuthException catch (e, stackTrace) {
       debugPrint('SIGN UP FIREBASE ERROR CODE: ${e.code}');
       debugPrint('SIGN UP FIREBASE ERROR MESSAGE: ${e.message}');
       debugPrintStack(stackTrace: stackTrace);
 
       if (!mounted) return;
+
       showAuthMessage(context, _messageForFirebaseException(e), error: true);
     } catch (e, stackTrace) {
       debugPrint('SIGN UP UNEXPECTED ERROR: $e');
       debugPrintStack(stackTrace: stackTrace);
 
       if (!mounted) return;
+
       showAuthMessage(
         context,
         'Unable to create your account. Please try again.',

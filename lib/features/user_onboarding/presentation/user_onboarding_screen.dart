@@ -132,12 +132,9 @@ class _UserOnboardingScreenState extends State<UserOnboardingScreen> {
               _localAvailability.isNotEmpty &&
               _localConnections.isNotEmpty;
         }
-        return _travelStyles.isNotEmpty &&
-            _travelerConnections.isNotEmpty;
+        return _travelStyles.isNotEmpty && _travelerConnections.isNotEmpty;
       case 5:
-        return _idFront != null &&
-            _idBack != null &&
-            _liveSelfie != null;
+        return _idFront != null && _idBack != null && _liveSelfie != null;
       default:
         return true;
     }
@@ -154,10 +151,7 @@ class _UserOnboardingScreenState extends State<UserOnboardingScreen> {
     setState(() => _cameraBusy = true);
 
     try {
-      final file = await _cameraService.capture(
-        context,
-        type: type,
-      );
+      final file = await _cameraService.capture(context, type: type);
 
       if (!mounted || file == null) return;
 
@@ -255,10 +249,7 @@ class _UserOnboardingScreenState extends State<UserOnboardingScreen> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-        ),
+        SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
       );
   }
 
@@ -266,8 +257,6 @@ class _UserOnboardingScreenState extends State<UserOnboardingScreen> {
   Widget build(BuildContext context) {
     if (_submittedForReview) {
       return VerificationPendingScreen(
-        onTravelerApproved: widget.onTravelerApproved,
-        onLocalApproved: widget.onLocalApproved,
         onRejected: () {
           setState(() {
             _submittedForReview = false;
@@ -279,6 +268,7 @@ class _UserOnboardingScreenState extends State<UserOnboardingScreen> {
 
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
+
             _pageController.jumpToPage(5);
           });
         },
@@ -425,8 +415,9 @@ class _UserOnboardingScreenState extends State<UserOnboardingScreen> {
           : 'What makes a trip unforgettable?',
       subtitle:
           'Choose at least 3. These help personalize people, places and experiences.',
-      primaryLabel:
-          _interests.length < 3 ? 'Choose ${3 - _interests.length} more' : 'Continue',
+      primaryLabel: _interests.length < 3
+          ? 'Choose ${3 - _interests.length} more'
+          : 'Continue',
       primaryEnabled: _canContinue,
       onBack: _back,
       onPrimaryPressed: _next,
@@ -568,12 +559,7 @@ class _UserOnboardingScreenState extends State<UserOnboardingScreen> {
       'Transport tips',
       'Family activities',
     ];
-    const availability = [
-      'Weekdays',
-      'Weekends',
-      'Evenings',
-      'Flexible',
-    ];
+    const availability = ['Weekdays', 'Weekends', 'Evenings', 'Flexible'];
     const connections = [
       'Answer questions',
       'Share recommendations',
@@ -822,27 +808,6 @@ class _ReviewTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (_submittedForReview) {
-      return VerificationPendingScreen(
-        onTravelerApproved: widget.onTravelerApproved,
-        onLocalApproved: widget.onLocalApproved,
-        onRejected: () {
-          setState(() {
-            _submittedForReview = false;
-            _idFront = null;
-            _idBack = null;
-            _liveSelfie = null;
-            _currentStep = 5;
-          });
-
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (!mounted) return;
-            _pageController.jumpToPage(5);
-          });
-        },
-      );
-    }
-
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(15),

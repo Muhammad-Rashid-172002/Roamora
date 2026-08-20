@@ -1,4 +1,6 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:roamora/features/auth/presentation/auth_gateway.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../data/local_repository.dart';
@@ -33,8 +35,9 @@ class LocalProfileScreen extends StatelessWidget {
             data['localProfile'] as Map? ?? const {},
           );
 
-          final knowledge =
-              List<String>.from(localData['knowledgeAreas'] as List? ?? const []);
+          final knowledge = List<String>.from(
+            localData['knowledgeAreas'] as List? ?? const [],
+          );
 
           return SafeArea(
             bottom: false,
@@ -84,9 +87,10 @@ class LocalProfileScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              [city, country]
-                                  .where((value) => value.isNotEmpty)
-                                  .join(', '),
+                              [
+                                city,
+                                country,
+                              ].where((value) => value.isNotEmpty).join(', '),
                               style: const TextStyle(
                                 color: AppColors.textSecondary,
                                 fontSize: 12.5,
@@ -106,9 +110,7 @@ class LocalProfileScreen extends StatelessWidget {
                 _ProfileTile(
                   icon: Icons.verified_user_outlined,
                   title: 'Identity verification',
-                  value: verification == 'approved'
-                      ? 'Verified'
-                      : verification,
+                  value: verification == 'approved' ? 'Verified' : verification,
                 ),
                 _ProfileTile(
                   icon: Icons.place_outlined,
@@ -137,6 +139,84 @@ class LocalProfileScreen extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.primary,
                       side: const BorderSide(color: AppColors.primary),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(17),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+
+                SizedBox(
+                  height: 54,
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      final shouldLogout = await showDialog<bool>(
+                        context: context,
+                        builder: (dialogContext) {
+                          return AlertDialog(
+                            backgroundColor: AppColors.surface,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(22),
+                            ),
+                            title: const Text(
+                              'Log out?',
+                              style: TextStyle(
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            content: const Text(
+                              'Are you sure you want to log out of your Roamora account?',
+                              style: TextStyle(
+                                color: AppColors.textSecondary,
+                                height: 1.4,
+                              ),
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () =>
+                                    Navigator.pop(dialogContext, false),
+                                child: const Text(
+                                  'Cancel',
+                                  style: TextStyle(
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => AuthGateway(),
+                                  ),
+                                ),
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: AppColors.error,
+                                  foregroundColor: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                child: const Text('Log out'),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+
+                      if (shouldLogout == true) {
+                        await FirebaseAuth.instance.signOut();
+                      }
+                    },
+                    icon: const Icon(Icons.logout_rounded),
+                    label: const Text(
+                      'Log out',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.error,
+                      side: const BorderSide(color: AppColors.error),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(17),
                       ),
